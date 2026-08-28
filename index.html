@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Birthday Surprise 🎂</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Pacifico&family=Great+Vibes&family=Permanent+Marker&family=Playfair+Display:wght@700&family=Lobster&family=Courgette&family=Satisfy&display=swap" rel="stylesheet">
+
+<style>
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    color: white;
+
+    background:
+        radial-gradient(circle at 20% 20%, #ff4b91, transparent 30%),
+        radial-gradient(circle at 80% 30%, #8e2de2, transparent 35%),
+        linear-gradient(135deg, #14001f, #3b0754, #110018);
+}
+
+/* INPUT BOX */
+
+.box {
+    width: 90%;
+    max-width: 500px;
+
+    padding: 35px 25px;
+
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    text-align: center;
+
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(18px);
+
+    border-radius: 30px;
+
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+
+    z-index: 100;
+}
+
+.cake {
+    font-size: 75px;
+    animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+    0%,100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+h1 {
+    font-size: 34px;
+    margin: 15px 0;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    margin: 7px 0;
+
+    border: none;
+    border-radius: 12px;
+
+    font-size: 16px;
+    outline: none;
+}
+
+button {
+    margin-top: 15px;
+
+    padding: 15px 30px;
+
+    border: none;
+    border-radius: 30px;
+
+    background: white;
+    color: #8e24aa;
+
+    font-size: 17px;
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+button:hover {
+    transform: scale(1.08);
+}
+
+
+/* BIRTHDAY PAGE */
+
+#birthdayPage {
+    display: none;
+
+    position: fixed;
+    inset: 0;
+
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    padding: 20px;
+
+    z-index: 50;
+}
+
+.birthdayCard {
+    width: 90%;
+    max-width: 700px;
+
+    padding: 30px;
+
+    background: rgba(255,255,255,0.14);
+
+    backdrop-filter: blur(12px);
+
+    border-radius: 30px;
+
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+
+.birthdayTitle {
+    font-size: 42px;
+    font-family: 'Pacifico', cursive;
+
+    animation: glow 1.5s infinite alternate;
+}
+
+@keyframes glow {
+
+    from {
+        text-shadow: 0 0 10px white;
+    }
+
+    to {
+        text-shadow:
+            0 0 20px white,
+            0 0 40px #ff69b4,
+            0 0 60px #ff1493;
+    }
+}
+
+.personName {
+    font-size: 50px;
+    font-family: 'Dancing Script', cursive;
+    font-weight: bold;
+
+    margin: 15px;
+}
+
+.wish {
+    font-size: 19px;
+    line-height: 1.7;
+}
+
+
+/* FLOATING NAME */
+
+.floatingName {
+
+    position: fixed;
+
+    bottom: -70px;
+
+    font-weight: bold;
+
+    color: white;
+
+    text-shadow:
+        0 0 8px white,
+        0 0 18px #ff69b4,
+        0 0 30px #ff1493;
+
+    pointer-events: none;
+
+    z-index: 10;
+
+    animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+
+    0% {
+        transform:
+            translateY(0)
+            rotate(0deg)
+            scale(0.7);
+
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    50% {
+        transform:
+            translateY(-55vh)
+            rotate(10deg)
+            scale(1.1);
+    }
+
+    90% {
+        opacity: 1;
+    }
+
+    100% {
+        transform:
+            translateY(-120vh)
+            rotate(-15deg)
+            scale(0.8);
+
+        opacity: 0;
+    }
+}
+
+
+/* HEARTS */
+
+.heart {
+    position: fixed;
+    bottom: -50px;
+
+    font-size: 25px;
+
+    z-index: 5;
+
+    animation: heartUp 6s linear forwards;
+
+    pointer-events: none;
+}
+
+@keyframes heartUp {
+
+    from {
+        transform: translateY(0) scale(0.7);
+        opacity: 1;
+    }
+
+    to {
+        transform: translateY(-110vh) scale(1.5);
+        opacity: 0;
+    }
+}
+
+
+/* BALLOONS */
+
+.balloon {
+    position: fixed;
+    bottom: -100px;
+
+    font-size: 55px;
+
+    z-index: 4;
+
+    animation: balloonUp 8s linear forwards;
+
+    pointer-events: none;
+}
+
+@keyframes balloonUp {
+
+    from {
+        transform: translateY(0) rotate(-10deg);
+    }
+
+    50% {
+        transform: translateY(-55vh) rotate(10deg);
+    }
+
+    to {
+        transform: translateY(-120vh) rotate(-10deg);
+    }
+}
+
+
+/* MOBILE */
+
+@media (max-width:600px) {
+
+    .birthdayTitle {
+        font-size: 30px;
+    }
+
+    .personName {
+        font-size: 40px;
+    }
+
+    .wish {
+        font-size: 16px;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- FIRST PAGE -->
+
+<div class="box" id="inputBox">
+
+    <div class="cake">🎂</div>
+
+    <h1>Birthday Surprise 🎉</h1>
+
+    <p>Enter the birthday person's name ❤️</p>
+
+    <input
+        type="text"
+        id="inputName"
+        placeholder="Enter Name"
+    >
+
+    <p>Select Date of Birth 🎂</p>
+
+    <input
+        type="date"
+        id="dob"
+    >
+
+    <button onclick="startBirthday()">
+        🎁 Open Surprise
+    </button>
+
+</div>
+
+
+<!-- BIRTHDAY PAGE -->
+
+<div id="birthdayPage">
+
+    <div class="birthdayCard">
+
+        <div class="cake">
+            🎂
+        </div>
+
+        <div class="birthdayTitle">
+            🎉 HAPPY BIRTHDAY 🎉
+        </div>
+
+        <div
+            class="personName"
+            id="showName">
+        </div>
+
+        <p id="showAge"></p>
+
+        <div class="wish">
+
+            💖 Hey
+            <b id="wishName"></b>! 💖
+
+            <br><br>
+
+            Unakku innaiku romba romba
+            special day! 🥳
+
+            <br><br>
+
+            Un life-la eppovume
+            happiness, success, love
+            and peace irukkanum! ❤️
+
+            <br><br>
+
+            Nee nenacha dreams ellam
+            seekiram achieve aaganum! ✨
+
+            <br><br>
+
+            Un face-la indha beautiful smile
+            eppovume irukkanum! 😊
+
+            <br><br>
+
+            Life full-ah happy-ah enjoy pannu! 💕
+
+            <br><br>
+
+            Always stay happy,
+            always keep smiling! 😍
+
+            <br><br>
+
+            🎂 <b>Happy Birthday!</b> 🎂
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+function startBirthday() {
+
+    let person =
+        document.getElementById("inputName").value.trim();
+
+    let dob =
+        document.getElementById("dob").value;
+
+
+    if (person === "") {
+
+        alert("Name enter pannunga ❤️");
+
+        return;
+    }
+
+
+    if (dob === "") {
+
+        alert("DOB select pannunga 🎂");
+
+        return;
+    }
+
+
+    /* HIDE INPUT */
+
+    document.getElementById("inputBox").style.display =
+        "none";
+
+
+    /* SHOW BIRTHDAY */
+
+    document.getElementById("birthdayPage").style.display =
+        "flex";
+
+
+    /* SHOW ENTERED NAME */
+
+    document.getElementById("showName").innerText =
+        person;
+
+    document.getElementById("wishName").innerText =
+        person;
+
+
+    /* AGE */
+
+    let birthDate = new Date(dob);
+
+    let today = new Date();
+
+    let age =
+        today.getFullYear() -
+        birthDate.getFullYear();
+
+    let month =
+        today.getMonth() -
+        birthDate.getMonth();
+
+
+    if (
+        month < 0 ||
+        (
+            month === 0 &&
+            today.getDate() < birthDate.getDate()
+        )
+    ) {
+        age--;
+    }
+
+
+    document.getElementById("showAge").innerText =
+        "🎂 Age: " + age + " years";
+
+
+    /* START EFFECTS */
+
+    createFloatingNames(person);
+
+    createHearts();
+
+    createBalloons();
+
+}
+
+
+/* ANY NAME → 30 TIMES */
+
+function createFloatingNames(person) {
+
+    let fonts = [
+
+        "Arial",
+
+        "Dancing Script",
+
+        "Pacifico",
+
+        "Great Vibes",
+
+        "Permanent Marker",
+
+        "Playfair Display",
+
+        "Lobster",
+
+        "Courgette",
+
+        "Satisfy",
+
+        "Georgia",
+
+        "Verdana",
+
+        "Courier New",
+
+        "Trebuchet MS",
+
+        "Times New Roman",
+
+        "Impact"
+
+    ];
+
+
+    for (let i = 0; i < 30; i++) {
+
+        let item =
+            document.createElement("div");
+
+
+        item.className =
+            "floatingName";
+
+
+        /* USER ENTERED NAME */
+
+        item.innerText =
+            person;
+
+
+        /* DIFFERENT FONT */
+
+        item.style.fontFamily =
+            fonts[i % fonts.length];
+
+
+        /* DIFFERENT SIZE */
+
+        item.style.fontSize =
+            (18 + Math.random() * 18) + "px";
+
+
+        /* DIFFERENT POSITION */
+
+        item.style.left =
+            Math.random() * 90 + "%";
+
+
+        /* DIFFERENT SPEED */
+
+        item.style.animationDuration =
+            (5 + Math.random() * 7) + "s";
+
+
+        /* DIFFERENT DELAY */
+
+        item.style.animationDelay =
+            Math.random() * 4 + "s";
+
+
+        document.body.appendChild(item);
+
+
+        setTimeout(function() {
+
+            item.remove();
+
+        }, 15000);
+
+    }
+
+}
+
+
+/* HEARTS */
+
+function createHearts() {
+
+    setInterval(function() {
+
+        let heart =
+            document.createElement("div");
+
+        heart.className =
+            "heart";
+
+        let hearts = [
+            "❤️",
+            "💖",
+            "💕",
+            "💗",
+            "💓",
+            "💝"
+        ];
+
+        heart.innerText =
+            hearts[
+                Math.floor(
+                    Math.random() * hearts.length
+                )
+            ];
+
+        heart.style.left =
+            Math.random() * 95 + "%";
+
+        document.body.appendChild(heart);
+
+
+        setTimeout(function() {
+
+            heart.remove();
+
+        }, 7000);
+
+    }, 600);
+
+}
+
+
+/* BALLOONS */
+
+function createBalloons() {
+
+    setInterval(function() {
+
+        let balloon =
+            document.createElement("div");
+
+        balloon.className =
+            "balloon";
+
+        balloon.innerText =
+            "🎈";
+
+        balloon.style.left =
+            Math.random() * 95 + "%";
+
+        document.body.appendChild(balloon);
+
+
+        setTimeout(function() {
+
+            balloon.remove();
+
+        }, 9000);
+
+    }, 900);
+
+}
+
+</script>
+
+</body>
+</html>
